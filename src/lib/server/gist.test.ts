@@ -105,12 +105,14 @@ describe('searchGists', () => {
 		expect(results[0].thumb?.rows).toEqual(['sssss', 's...s', 's...s', 's...s', 'sssss']);
 	});
 
-	it('caches search results and reports upstream failures', async () => {
+	it('adds a text term when browsing without a query, caches results and reports upstream failures', async () => {
 		let searchCalls = 0;
+		const searchUrls: string[] = [];
 		const fetchFn = (async (input: RequestInfo | URL) => {
 			const url = String(input);
 			if (url.startsWith('https://gist.github.com/search')) {
 				searchCalls++;
+				searchUrls.push(url);
 				return new Response(searchHtml([A]));
 			}
 			return json(gist(A, '#mcsch-schematic', { 'a.mcsch': { content: starter } }));
@@ -120,6 +122,10 @@ describe('searchGists', () => {
 		const second = await searchGists('  ', fetchFn);
 		expect(second).toBe(first);
 		expect(searchCalls).toBe(1);
+		expect(searchUrls).toEqual([
+			'https://gist.github.com/search?q=' +
+				encodeURIComponent('#mcsch-schematic filename:*.mcsch schematic')
+		]);
 
 		const failing = (async () => new Response('nope', { status: 503 })) as typeof fetch;
 		await expect(searchGists('other', failing)).rejects.toThrow('503');

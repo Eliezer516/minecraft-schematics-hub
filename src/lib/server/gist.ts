@@ -46,6 +46,9 @@ export interface GistView {
 type Fetch = typeof fetch;
 
 const USER_AGENT = 'mcsch-hub';
+// Gist search returns nothing when the query is only the hashtag plus qualifiers, so browsing
+// without a user term adds a word every tagged gist has in its description.
+const BROWSE_TERM = 'schematic';
 const SEARCH_TTL = 3 * 60_000;
 const GIST_TTL = 10 * 60_000;
 const MAX_RESULTS = 24;
@@ -178,7 +181,7 @@ async function searchResultFor(id: string, fetchFn: Fetch): Promise<SearchResult
 }
 
 export async function searchGists(query: string, fetchFn: Fetch = fetch): Promise<SearchResult[]> {
-	const q = `${MARKER} filename:*${EXTENSION} ${query}`.replace(/\s+/g, ' ').trim();
+	const q = `${MARKER} filename:*${EXTENSION} ${query.trim() || BROWSE_TERM}`.replace(/\s+/g, ' ').trim();
 	return cached(`search:${q}`, SEARCH_TTL, async () => {
 		const res = await fetchFn(`https://gist.github.com/search?q=${encodeURIComponent(q)}`, {
 			headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
