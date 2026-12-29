@@ -167,9 +167,16 @@ describe('filterResults and tagsOf', () => {
 		result(C, ['starter'], 'easy')
 	];
 
-	it('collects unique tags sorted for the filter bar', () => {
-		expect(tagsOf(all)).toEqual(['casa', 'medieval', 'starter', 'supervivencia']);
-		expect(tagsOf([])).toEqual([]);
+	it('offers the preset tags first and appends other unique tags sorted', () => {
+		expect(tagsOf(all)).toEqual([
+			'casa',
+			'granja',
+			'redstone',
+			'medieval',
+			'starter',
+			'supervivencia'
+		]);
+		expect(tagsOf([])).toEqual(['casa', 'granja', 'redstone']);
 	});
 
 	it('filters by tag ignoring case and by difficulty, alone or combined', () => {

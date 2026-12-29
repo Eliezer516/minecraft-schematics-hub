@@ -1,6 +1,7 @@
 import {
 	EXTENSION,
 	MARKER,
+	PRESET_TAGS,
 	resolveDifficulty,
 	type Difficulty,
 	type ParseResult,
@@ -191,14 +192,15 @@ async function searchResultFor(id: string, fetchFn: Fetch): Promise<SearchResult
 }
 
 export function tagsOf(results: SearchResult[]): string[] {
+	const presets = new Set<string>(PRESET_TAGS);
 	const seen = new Map<string, string>();
 	for (const result of results) {
 		for (const tag of result.meta.tags) {
 			const key = tag.toLowerCase();
-			if (!seen.has(key)) seen.set(key, tag);
+			if (!presets.has(key) && !seen.has(key)) seen.set(key, tag);
 		}
 	}
-	return [...seen.values()].sort((a, b) => a.localeCompare(b));
+	return [...PRESET_TAGS, ...[...seen.values()].sort((a, b) => a.localeCompare(b))];
 }
 
 export function filterResults(

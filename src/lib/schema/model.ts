@@ -1,5 +1,7 @@
 export const EXTENSION = '.mcsch';
 export const MARKER = '#mcsch-schematic';
+/** Tags always offered as filters, in this order; other tags found in schematics come after. */
+export const PRESET_TAGS = ['casa', 'granja', 'redstone'] as const;
 
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
