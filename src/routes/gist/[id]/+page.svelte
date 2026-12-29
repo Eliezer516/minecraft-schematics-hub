@@ -4,7 +4,7 @@
 	import SchematicViewer from '#lib/components/SchematicViewer.svelte';
 	import { copyText, downloadText } from '#lib/download.ts';
 	import { formatDate, useI18n } from '#lib/i18n/index.ts';
-	import { MARKER } from '#lib/schema/model.ts';
+	import { MARKER, resolveDifficulty } from '#lib/schema/model.ts';
 	import { schematicFileName } from '#lib/schema/parse.ts';
 	import type { PageProps } from './$types';
 
@@ -36,6 +36,14 @@
 
 	const name = $derived(schematic?.meta.name ?? view.filename ?? 'Gist');
 	const author = $derived(schematic?.meta.author);
+	const difficulty = $derived(
+		schematic
+			? resolveDifficulty(
+					schematic.meta.difficulty,
+					schematic.materials.reduce((sum, material) => sum + material.count, 0)
+				)
+			: null
+	);
 </script>
 
 <svelte:head>
@@ -83,8 +91,11 @@
 					{/if}
 				</div>
 
-				{#if schematic && schematic.meta.tags.length > 0}
+				{#if schematic && difficulty}
 					<div class="mt-3 flex flex-wrap gap-1.5">
+						<span class="tag">
+							{i18n.t('difficulty.label')}: {i18n.t(`difficulty.${difficulty}`)}
+						</span>
 						{#each schematic.meta.tags as tag (tag)}
 							<span class="tag">{tag}</span>
 						{/each}

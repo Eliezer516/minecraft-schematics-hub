@@ -12,8 +12,9 @@ No accounts, no database: a public gist is the whole backend.
   grids from bottom to top). The preview and validation update as you type.
 - **Publish** it as a public gist. The file name must end in `.mcsch` and the gist description must
   contain `#mcsch-schematic`. The editor prepares the file name and a suggested description.
-- **Find** it at `/` (search) or open any gist directly with `/gist/<id>` or by pasting its URL in the
-  editor. Gists that do not meet the two conditions still open, with a warning.
+- **Find** it at `/`, which lists every published schematic, and narrow the list by text, tag or
+  difficulty. Any gist also opens directly at `/gist/<id>` or by pasting its URL in the editor.
+  Gists that do not meet the two conditions still open, with a warning.
 
 Search reads `gist.github.com/search?q=#mcsch-schematic filename:*.mcsch <query>` (there is no gist
 search API), then checks every candidate through `api.github.com/gists/<id>`: description tag, a
@@ -36,7 +37,9 @@ s...s
 sssss
 ```
 
-- Frontmatter is optional (`name`, `author`, `tags`, `mc`; unknown keys are ignored).
+- Frontmatter is optional (`name`, `author`, `tags`, `difficulty`, `mc`; unknown keys are ignored).
+  `difficulty` is `easy`, `medium` or `hard` (Spanish `fácil`/`media`/`difícil` also work); when it is
+  missing, the app estimates it from the block count (up to 60 easy, up to 250 medium, otherwise hard).
 - `@palette` lists `symbol = block_id`, one per line. `.` is always air and is never declared. The
   `minecraft:` prefix is optional and block states in brackets are kept.
 - `@layer` starts a grid, one row per line (back to front, characters left to right). The first

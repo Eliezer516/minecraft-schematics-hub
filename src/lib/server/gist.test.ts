@@ -1,11 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import starter from '../samples/starter.mcsch?raw';
+import type { Difficulty } from '../schema/model.ts';
 import {
 	clearGistCache,
 	extractGistIds,
+	filterResults,
 	hasDiscoveryTag,
 	loadGistView,
-	searchGists
+	searchGists,
+	tagsOf,
+	type SearchResult
 } from './gist.ts';
 
 const A = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
@@ -99,7 +103,8 @@ describe('searchGists', () => {
 			width: 5,
 			depth: 5,
 			height: 2,
-			blockCount: 25
+			blockCount: 25,
+			difficulty: 'easy'
 		});
 		// Thumbnail prefers the layer that carries the most blocks.
 		expect(results[0].thumb?.rows).toEqual(['sssss', 's...s', 's...s', 's...s', 'sssss']);
@@ -138,6 +143,41 @@ describe('searchGists', () => {
 				: json({ message: 'Not Found' }, 404)) as typeof fetch;
 
 		await expect(searchGists('', fetchFn)).resolves.toEqual([]);
+	});
+});
+
+describe('filterResults and tagsOf', () => {
+	const result = (id: string, tags: string[], difficulty: Difficulty): SearchResult => ({
+		id,
+		owner: 'octocat',
+		description: '',
+		htmlUrl: `https://gist.github.com/octocat/${id}`,
+		updatedAt: '',
+		meta: { name: id, tags },
+		width: 1,
+		depth: 1,
+		height: 1,
+		blockCount: 0,
+		difficulty,
+		thumb: null
+	});
+	const all = [
+		result(A, ['casa', 'supervivencia'], 'medium'),
+		result(B, ['Casa', 'medieval'], 'hard'),
+		result(C, ['starter'], 'easy')
+	];
+
+	it('collects unique tags sorted for the filter bar', () => {
+		expect(tagsOf(all)).toEqual(['casa', 'medieval', 'starter', 'supervivencia']);
+		expect(tagsOf([])).toEqual([]);
+	});
+
+	it('filters by tag ignoring case and by difficulty, alone or combined', () => {
+		expect(filterResults(all, {})).toEqual(all);
+		expect(filterResults(all, { tag: 'casa' }).map((r) => r.id)).toEqual([A, B]);
+		expect(filterResults(all, { tag: 'CASA', difficulty: 'hard' }).map((r) => r.id)).toEqual([B]);
+		expect(filterResults(all, { difficulty: 'easy' }).map((r) => r.id)).toEqual([C]);
+		expect(filterResults(all, { tag: 'starter', difficulty: 'hard' })).toEqual([]);
 	});
 });
 

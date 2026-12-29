@@ -4,11 +4,18 @@
 	import { copyText, downloadText } from '#lib/download.ts';
 	import { useI18n } from '#lib/i18n/index.ts';
 	import cottage from '#lib/samples/cottage.mcsch?raw';
+	import { resolveDifficulty } from '#lib/schema/model.ts';
 	import { parseSchematic, schematicFileName } from '#lib/schema/parse.ts';
 
 	const i18n = useI18n();
 	const parsed = parseSchematic(cottage, { fallbackName: 'Oak Cottage' });
 	const schematic = parsed.ok ? parsed.schematic : null;
+	const difficulty = schematic
+		? resolveDifficulty(
+				schematic.meta.difficulty,
+				schematic.materials.reduce((sum, material) => sum + material.count, 0)
+			)
+		: null;
 
 	let copied = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -45,8 +52,11 @@
 					<span class="tabular-nums">{i18n.t('viewer.depth', { n: schematic.depth })}</span>
 					<span class="tabular-nums">{i18n.t('viewer.height', { n: schematic.height })}</span>
 				</div>
-				{#if schematic.meta.tags.length > 0}
+				{#if difficulty}
 					<div class="mt-3 flex flex-wrap gap-1.5">
+						<span class="tag">
+							{i18n.t('difficulty.label')}: {i18n.t(`difficulty.${difficulty}`)}
+						</span>
 						{#each schematic.meta.tags as tag (tag)}
 							<span class="tag">{tag}</span>
 						{/each}

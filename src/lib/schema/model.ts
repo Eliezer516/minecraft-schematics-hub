@@ -1,10 +1,47 @@
 export const EXTENSION = '.mcsch';
 export const MARKER = '#mcsch-schematic';
 
+export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+const DIFFICULTY_ALIASES: Record<string, Difficulty> = {
+	easy: 'easy',
+	facil: 'easy',
+	baja: 'easy',
+	bajo: 'easy',
+	medium: 'medium',
+	media: 'medium',
+	medio: 'medium',
+	normal: 'medium',
+	hard: 'hard',
+	dificil: 'hard',
+	alta: 'hard',
+	alto: 'hard'
+};
+
+export function parseDifficulty(value: string | undefined): Difficulty | undefined {
+	if (!value) return undefined;
+	const key = value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+	return DIFFICULTY_ALIASES[key];
+}
+
+export function isDifficulty(value: unknown): value is Difficulty {
+	return typeof value === 'string' && (DIFFICULTIES as readonly string[]).includes(value);
+}
+
+/** Declared difficulty, or an estimate from the block count so every schematic can be filtered. */
+export function resolveDifficulty(declared: Difficulty | undefined, blockCount: number): Difficulty {
+	if (declared) return declared;
+	if (blockCount <= 60) return 'easy';
+	if (blockCount <= 250) return 'medium';
+	return 'hard';
+}
+
 export interface SchematicMeta {
 	name: string;
 	author?: string;
 	tags: string[];
+	difficulty?: Difficulty;
 	mc?: string;
 }
 

@@ -2,6 +2,7 @@ import {
 	MARKER,
 	isAir,
 	normalizeBlock,
+	parseDifficulty,
 	type ParseError,
 	type ParseResult,
 	type Schematic,
@@ -63,6 +64,8 @@ function metaFrom(fields: Record<string, string>, fallbackName: string): Schemat
 		.filter(Boolean);
 	const meta: SchematicMeta = { name: fields.name || fallbackName, tags };
 	if (fields.author) meta.author = fields.author;
+	const difficulty = parseDifficulty(fields.difficulty);
+	if (difficulty) meta.difficulty = difficulty;
 	if (fields.mc) meta.mc = fields.mc;
 	return meta;
 }

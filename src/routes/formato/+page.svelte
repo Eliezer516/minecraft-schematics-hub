@@ -52,6 +52,11 @@
 							{@render inline('tags: [house, medieval]')}.
 						</li>
 						<li>{@render inline('mc')}: versión de Minecraft para la que está pensado.</li>
+						<li>
+							{@render inline('difficulty')}: {@render inline('easy')}, {@render inline('medium')} o
+							{@render inline('hard')} (también se aceptan fácil, media y difícil). Si falta, se estima por
+							el número de bloques para los filtros de la búsqueda.
+						</li>
 					</ul>
 					<p class="mt-3 leading-relaxed text-ink/64">Las claves desconocidas se ignoran.</p>
 				</section>
@@ -131,6 +136,11 @@
 							{@render inline('tags: [house, medieval]')}.
 						</li>
 						<li>{@render inline('mc')}: Minecraft version the build is meant for.</li>
+						<li>
+							{@render inline('difficulty')}: {@render inline('easy')}, {@render inline('medium')} or
+							{@render inline('hard')} (easy, medium and hard are also accepted in Spanish). If missing,
+							it is estimated from the block count for the search filters.
+						</li>
 					</ul>
 					<p class="mt-3 leading-relaxed text-ink/64">Unknown keys are ignored.</p>
 				</section>

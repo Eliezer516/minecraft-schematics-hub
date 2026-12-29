@@ -1,4 +1,11 @@
-import { EXTENSION, MARKER, type ParseResult, type SchematicMeta } from '../schema/model';
+import {
+	EXTENSION,
+	MARKER,
+	resolveDifficulty,
+	type Difficulty,
+	type ParseResult,
+	type SchematicMeta
+} from '../schema/model';
 import { parseSchematic } from '../schema/parse';
 import { isGistId } from '../gist-url';
 
@@ -32,6 +39,7 @@ export interface SearchResult {
 	depth: number;
 	height: number;
 	blockCount: number;
+	difficulty: Difficulty;
 	thumb: Thumbnail | null;
 }
 
@@ -165,6 +173,7 @@ async function searchResultFor(id: string, fetchFn: Fetch): Promise<SearchResult
 	});
 	if (!parsed.ok) return null;
 	const s = parsed.schematic;
+	const blockCount = s.materials.reduce((sum, material) => sum + material.count, 0);
 	return {
 		id: gist.id,
 		owner: gist.owner,
@@ -175,9 +184,33 @@ async function searchResultFor(id: string, fetchFn: Fetch): Promise<SearchResult
 		width: s.width,
 		depth: s.depth,
 		height: s.height,
-		blockCount: s.materials.reduce((sum, material) => sum + material.count, 0),
+		blockCount,
+		difficulty: resolveDifficulty(s.meta.difficulty, blockCount),
 		thumb: thumbnailFor(s)
 	};
+}
+
+export function tagsOf(results: SearchResult[]): string[] {
+	const seen = new Map<string, string>();
+	for (const result of results) {
+		for (const tag of result.meta.tags) {
+			const key = tag.toLowerCase();
+			if (!seen.has(key)) seen.set(key, tag);
+		}
+	}
+	return [...seen.values()].sort((a, b) => a.localeCompare(b));
+}
+
+export function filterResults(
+	results: SearchResult[],
+	filters: { tag?: string; difficulty?: Difficulty | '' }
+): SearchResult[] {
+	const tag = filters.tag?.trim().toLowerCase() ?? '';
+	return results.filter(
+		(result) =>
+			(!tag || result.meta.tags.some((t) => t.toLowerCase() === tag)) &&
+			(!filters.difficulty || result.difficulty === filters.difficulty)
+	);
 }
 
 export async function searchGists(query: string, fetchFn: Fetch = fetch): Promise<SearchResult[]> {

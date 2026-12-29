@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import casa from '../../../esquemas/casa-primera-noche.mcsch?raw';
 import cottage from '../samples/cottage.mcsch?raw';
 import starter from '../samples/starter.mcsch?raw';
+import { resolveDifficulty } from './model.ts';
 import { gistDescription, parseSchematic, schematicFileName } from './parse.ts';
 
 const minimal = `---
@@ -22,7 +23,12 @@ describe('parseSchematic', () => {
 		expect(result.ok).toBe(true);
 		if (!result.ok) return;
 		const s = result.schematic;
-		expect(s.meta).toEqual({ name: 'Stone Platform', tags: ['starter'], mc: '1.21' });
+		expect(s.meta).toEqual({
+			name: 'Stone Platform',
+			tags: ['starter'],
+			difficulty: 'easy',
+			mc: '1.21'
+		});
 		expect([s.width, s.depth, s.height]).toEqual([5, 5, 2]);
 		expect(s.palette['.']).toBe('air');
 		expect(s.layers[1][2]).toBe('.ooo.');
@@ -37,6 +43,7 @@ describe('parseSchematic', () => {
 		expect(result.ok).toBe(true);
 		if (!result.ok) return;
 		const s = result.schematic;
+		expect(s.meta.difficulty).toBe('hard');
 		expect([s.width, s.depth, s.height]).toEqual([9, 9, 9]);
 		expect(s.materials.map((m) => [m.block, m.count])).toEqual([
 			['spruce_planks', 165],
@@ -77,6 +84,24 @@ describe('parseSchematic', () => {
 		expect(s.layers[2][0][3]).toBe('g');
 		expect(s.layers[2][3][0]).toBe('g');
 		expect(s.layers[2][3][6]).toBe('g');
+	});
+
+	it('reads difficulty in English or Spanish and estimates it from the block count when missing', () => {
+		const difficultyOf = (value: string) => {
+			const result = parseSchematic(`---\ndifficulty: ${value}\n---\n@layer\n.\n`);
+			return result.ok ? result.schematic.meta.difficulty : 'parse failed';
+		};
+		expect(difficultyOf('Easy')).toBe('easy');
+		expect(difficultyOf('fácil')).toBe('easy');
+		expect(difficultyOf('MEDIA')).toBe('medium');
+		expect(difficultyOf('difícil')).toBe('hard');
+		expect(difficultyOf('imposible')).toBeUndefined();
+		expect(resolveDifficulty(undefined, 25)).toBe('easy');
+		expect(resolveDifficulty(undefined, 60)).toBe('easy');
+		expect(resolveDifficulty(undefined, 171)).toBe('medium');
+		expect(resolveDifficulty(undefined, 250)).toBe('medium');
+		expect(resolveDifficulty(undefined, 340)).toBe('hard');
+		expect(resolveDifficulty('easy', 340)).toBe('easy');
 	});
 
 	it('normalises block ids, strips state-less prefixes and treats declared air as air', () => {
