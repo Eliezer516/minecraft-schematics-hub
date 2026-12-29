@@ -1,0 +1,26 @@
+---
+name: Stone Platform
+tags: [starter]
+mc: 1.21
+---
+
+# One symbol per block. "." is always air.
+@palette
+s = cobblestone
+o = oak_planks
+
+# Layer 1 (bottom)
+@layer
+sssss
+s...s
+s...s
+s...s
+sssss
+
+# Layer 2 (top)
+@layer
+.....
+.ooo.
+.ooo.
+.ooo.
+.....

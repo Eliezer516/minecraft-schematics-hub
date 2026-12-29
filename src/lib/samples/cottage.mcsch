@@ -1,0 +1,122 @@
+---
+name: Oak Cottage
+author: mcsch
+tags: [house, cottage, medieval]
+mc: 1.21
+---
+
+# Palette: one symbol per block. "." is always air.
+@palette
+c = cobblestone
+o = oak_planks
+l = oak_log
+g = glass
+s = spruce_planks
+
+# Layer 1 - cobblestone floor
+@layer
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+ccccccccc
+
+# Layer 2 - walls
+@layer
+lcccccccl
+c.......c
+c.......c
+c.......c
+c.......c
+c.......c
+c.......c
+c.......c
+lccc.cccl
+
+# Layer 3 - walls
+@layer
+logogogol
+o.......o
+o.......o
+o.......o
+g.......g
+o.......o
+o.......o
+o.......o
+logo.ogol
+
+# Layer 4 - walls
+@layer
+loooooool
+o.......o
+o.......o
+o.......o
+o.......o
+o.......o
+o.......o
+o.......o
+loooooool
+
+# Layer 5 - roof
+@layer
+sssssssss
+sssssssss
+sssssssss
+sssssssss
+sssssssss
+sssssssss
+sssssssss
+sssssssss
+sssssssss
+
+# Layer 6 - roof
+@layer
+.........
+.sssssss.
+.sssssss.
+.sssssss.
+.sssssss.
+.sssssss.
+.sssssss.
+.sssssss.
+.........
+
+# Layer 7 - roof
+@layer
+.........
+.........
+..sssss..
+..sssss..
+..sssss..
+..sssss..
+..sssss..
+.........
+.........
+
+# Layer 8 - roof
+@layer
+.........
+.........
+.........
+...sss...
+...sss...
+...sss...
+.........
+.........
+.........
+
+# Layer 9 - roof
+@layer
+.........
+.........
+.........
+.........
+....s....
+.........
+.........
+.........
+.........

@@ -1,0 +1,70 @@
+---
+name: Casa primera noche
+tags: [supervivencia, primera-noche, casa]
+mc: 1.21
+---
+
+# Casa de 7 x 7 x 5 pensada para la primera noche.
+# Materiales: adoquin, troncos de roble en las esquinas, una puerta,
+# cinco cristales (uno por ventana) y una antorcha dentro.
+# Si no tienes cristal, pon adoquin (c) en su lugar.
+# La puerta va en el centro de la pared del frente (fila 7 de cada capa).
+# Las capas se leen de atras hacia adelante y de izquierda a derecha.
+
+@palette
+c = cobblestone
+l = oak_log
+g = glass
+d = oak_door[facing=north,half=lower]
+u = oak_door[facing=north,half=upper]
+t = torch
+
+# Capa 1 - Suelo de adoquin
+@layer
+ccccccc
+ccccccc
+ccccccc
+ccccccc
+ccccccc
+ccccccc
+ccccccc
+
+# Capa 2 - Paredes bajas, puerta (mitad inferior) y antorcha en el centro
+@layer
+lcccccl
+c.....c
+c.....c
+c..t..c
+c.....c
+c.....c
+lccdccl
+
+# Capa 3 - Paredes, puerta (mitad superior) y cinco ventanas de cristal
+@layer
+lccgccl
+c.....c
+c.....c
+g.....g
+c.....c
+c.....c
+lgcucgl
+
+# Capa 4 - Remate superior de las paredes
+@layer
+lcccccl
+c.....c
+c.....c
+c.....c
+c.....c
+c.....c
+lcccccl
+
+# Capa 5 - Tejado plano de adoquin
+@layer
+ccccccc
+ccccccc
+ccccccc
+ccccccc
+ccccccc
+ccccccc
+ccccccc

@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+	--color-ink: #000000;
+	--color-canvas: #ffffff;
+	--color-danger: #b42318;
+	--color-warning: #7a4a00;
+}
+
+@layer base {
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		@apply bg-canvas font-sans text-ink antialiased;
+		font-optical-sizing: auto;
+	}
+	:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 2px;
+	}
+	main:focus {
+		outline: none;
+	}
+	::selection {
+		background: rgb(0 0 0 / 0.12);
+	}
+}
+
+@layer components {
+	.btn {
+		@apply inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors select-none disabled:cursor-default disabled:opacity-40;
+	}
+	.btn-primary {
+		@apply bg-ink text-white hover:bg-ink/85 active:bg-ink/75;
+	}
+	.btn-secondary {
+		@apply border border-ink/15 bg-canvas text-ink hover:bg-ink/5 active:bg-ink/10;
+	}
+	.btn-quiet {
+		@apply text-ink/64 hover:bg-ink/5 hover:text-ink active:bg-ink/10;
+	}
+	.btn-icon {
+		@apply inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-ink/15 text-ink transition-colors hover:bg-ink/5 active:bg-ink/10 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent;
+	}
+	.field {
+		@apply h-12 w-full rounded-lg border border-ink/15 bg-canvas px-4 text-base text-ink transition-colors placeholder:text-ink/56 hover:border-ink/25;
+	}
+	.field:focus-visible {
+		border-color: var(--color-ink);
+		outline-offset: 0;
+	}
+	.panel {
+		@apply rounded-xl border border-ink/10 bg-canvas;
+	}
+	.tag {
+		@apply inline-flex items-center rounded-full border border-ink/10 px-2.5 py-1 text-xs leading-none font-medium text-ink/64;
+	}
+	.code {
+		@apply overflow-x-auto rounded-xl bg-ink/[0.045] px-4 py-3.5 font-mono text-[13px] leading-relaxed text-ink;
+	}
+	.link {
+		@apply underline decoration-ink/25 underline-offset-[3px] transition-colors hover:decoration-ink;
+	}
+	.seg {
+		@apply inline-flex rounded-lg bg-ink/[0.06] p-1;
+	}
+	.seg > button {
+		@apply inline-flex h-8 cursor-pointer items-center rounded-md px-3 text-sm font-medium text-ink/64 transition-colors hover:text-ink;
+	}
+	.seg > button[aria-pressed='true'],
+	.seg > button[aria-selected='true'] {
+		@apply bg-canvas text-ink;
+	}
+}
