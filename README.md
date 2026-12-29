@@ -71,4 +71,4 @@ pnpm test          # unit + e2e
   gists are cached in memory for a few minutes. The cache is per server process.
 - Gist search page scraping may break if GitHub changes its HTML; search then shows a retry notice
   instead of results.
-- Deployment uses `@sveltejs/adapter-auto`; pick a real adapter for the target platform.
+- Deployment targets Vercel through `@sveltejs/adapter-vercel` (`pnpm dlx vercel@latest deploy --prod`).
